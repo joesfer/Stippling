@@ -30,7 +30,10 @@ for (const tab of tabs)
     tab.onclick = () => showTab(tab);
 // ---------------------------------------------------------------- Stippling
 const sourceCanvas = element("source");
+/** The stippled image. What the page shows is the copy drawn by showResult() */
+const resultImage = document.createElement("canvas");
 const resultCanvas = element("result");
+const resultFrame = element("resultFrame");
 const stipplingForm = element("stipplingForm");
 const stipplingStatus = element("stipplingStatus");
 const toneScale = element("toneScale");
@@ -65,8 +68,8 @@ function generateStippling() {
     const request = {
         type: "stipple", method: selectedMethod(), source, toneScaleBias, tileSet: tileSets.get(tilesFile.value),
     };
-    resultCanvas.width = width;
-    resultCanvas.height = height;
+    resultImage.width = width;
+    resultImage.height = height;
     saveButton.disabled = true;
     goButton.textContent = "Cancel";
     stipplingStatus.textContent = "Stippling…";
@@ -76,7 +79,8 @@ function generateStippling() {
             finishStippling(response.message);
         if (response.type !== "stippled")
             return;
-        resultCanvas.getContext("2d").putImageData(response.result, 0, 0);
+        resultImage.getContext("2d").putImageData(response.result, 0, 0);
+        showResult();
         if (response.finished) {
             let dots = 0;
             for (let i = 0; i < response.result.data.length; i += 4) {
@@ -153,13 +157,38 @@ element("tilesXml").onchange = async (event) => {
         finishStippling(String(error));
     }
 };
-resultCanvas.onclick = () => resultCanvas.classList.toggle("actualSize");
+/**
+ * Fit the result in the page, or show it at its actual size. The fast filter browsers use
+ * to scale down a canvas skips pixels, which draws patterns over the dots, so scale it here.
+ */
+function showResult() {
+    const { width, height } = resultImage;
+    const actualSize = resultCanvas.classList.contains("actualSize");
+    const scale = actualSize ? 1 : Math.min(1, (resultFrame.clientWidth * devicePixelRatio) / width);
+    resultCanvas.width = Math.max(1, Math.round(width * scale));
+    resultCanvas.height = Math.max(1, Math.round(height * scale));
+    resultCanvas.style.width = `${actualSize ? width : Math.min(width, resultFrame.clientWidth)}px`;
+    const g = resultCanvas.getContext("2d");
+    g.imageSmoothingQuality = "high";
+    g.drawImage(resultImage, 0, 0, resultCanvas.width, resultCanvas.height);
+}
+resultCanvas.onclick = () => {
+    resultCanvas.classList.toggle("actualSize");
+    showResult();
+};
+let shownWidth = 0;
+new ResizeObserver(() => {
+    if (resultFrame.clientWidth === shownWidth)
+        return;
+    shownWidth = resultFrame.clientWidth;
+    showResult();
+}).observe(resultFrame);
 saveButton.onclick = () => {
     // stippled images look better when upsampled, so dots look rounder
     const upsampled = document.createElement("canvas");
-    upsampled.width = resultCanvas.width * 4;
-    upsampled.height = resultCanvas.height * 4;
-    upsampled.getContext("2d").drawImage(resultCanvas, 0, 0, upsampled.width, upsampled.height);
+    upsampled.width = resultImage.width * 4;
+    upsampled.height = resultImage.height * 4;
+    upsampled.getContext("2d").drawImage(resultImage, 0, 0, upsampled.width, upsampled.height);
     upsampled.toBlob((blob) => blob && download(blob, "stippling.png"));
 };
 // ---------------------------------------------------------------- Wang tiles generation
