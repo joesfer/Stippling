@@ -12,6 +12,7 @@ FIXES = [
     ('Graph.cs', 'case WangTile.neighbour_e.NORTH', 'case WangTile.neighbour_e.@'),
     ('Graph.cs', 'case WangTile.neighbour_e.SOUTH', 'case WangTile.neighbour_e.NORTH'),
     ('Graph.cs', 'case WangTile.neighbour_e.@', 'case WangTile.neighbour_e.SOUTH'),
+    ('Tiles.cs', 'alpha * (float)Math.Sqrt(i)', 'alpha / (float)Math.Sqrt(i)'),
 ]
 
 def load(f): return show(f'source/{f}').decode('utf-8-sig').replace('\r\n','\n')

@@ -98,7 +98,7 @@ function makeProgressive(distribution: PoissonSample[], random: Random): void {
 	const alpha = 0.5;
 	for (let i = 2; i < distribution.length - 1; i++) {
 		let j = i;
-		const threshold = alpha * Math.sqrt(i);
+		const threshold = alpha / Math.sqrt(i);
 		for (; j < distribution.length - 1; j++) {
 			let d = Infinity;
 			for (let k = 0; k < i; k++) {
