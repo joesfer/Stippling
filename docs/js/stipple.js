@@ -61,7 +61,7 @@ export class WTStipple {
                         childRect.width = rect.x + rect.width - childRect.x;
                     if (j === splitsPerDimension - 1) // adjust borders
                         childRect.height = rect.y + rect.height - childRect.y;
-                    this.refine_r(subd[i][j], childRect, density, minSize, depth + 1, maxDepth, toneScale, dest);
+                    this.refine_r(subd[j][i], childRect, density, minSize, depth + 1, maxDepth, toneScale, dest);
                 }
             }
         }
