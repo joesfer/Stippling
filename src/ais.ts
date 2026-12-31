@@ -176,7 +176,7 @@ export class AIS {
 		for (let j = Math.max(0, Math.trunc(P.y - P.radius)); j < Math.min(diskBuffer.height, Math.ceil(P.y + P.radius)); j++) {
 			for (let i = Math.max(0, Math.trunc(P.x - P.radius)); i < Math.min(diskBuffer.width, Math.ceil(P.x + P.radius)); i++) {
 				const r2 = (P.x - i) * (P.x - i) + (P.y - j) * (P.y - j);
-				if (r2 > P.radius) continue;
+				if (r2 > P.radius * P.radius) continue;
 				if (diskBuffer.getRed(i, j) > 0) return true;
 			}
 		}

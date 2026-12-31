@@ -2,6 +2,11 @@ import re,os,subprocess
 # the last commit with the C# application
 COMMIT='92bb4cd'
 def show(path): return subprocess.run(['git','show',f'{COMMIT}:{path}'],capture_output=True,check=True).stdout
+# Bugs in the C# code that the port fixes: (file, original, fixed)
+FIXES = [
+    ('AIS.cs', 'if (r2 > P.radius) continue;', 'if (r2 > P.radius * P.radius) continue;'),
+]
+
 def load(f): return show(f'source/{f}').decode('utf-8-sig').replace('\r\n','\n')
 open('tiles.xml','wb').write(show('bin/wangTileSet_1024spt_3cols.xml'))
 files=['AIS.cs','Stipple.cs','Tiles.cs','Poisson.cs','Graph.cs','Voronoi.cs','Delaunay.cs','GeomUtils.cs','Matrix.cs']
@@ -10,7 +15,10 @@ for mode in ('float','double'):
     os.makedirs(mode,exist_ok=True)
     for f in files:
         s=load(f)
-        n=s.count('new Random(')
+        for file, original, fixed in FIXES:
+            if file == f:
+                assert original in s
+                s=s.replace(original, fixed)
         s=s.replace('new Random()','Rng.Shared')   # one seeded generator instead of time-seeded ones
         if mode=='double':
             s=s.replace('.GetBrightness()','.Lightness()')
