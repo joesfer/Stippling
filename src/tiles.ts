@@ -14,8 +14,8 @@ import { Random } from "./random.ts";
 import { Voronoi } from "./voronoi.ts";
 
 export type Neighbour = 0 | 1 | 2 | 3;
-export const Neighbour = { NORTH: 0, SOUTH: 1, EAST: 2, WEST: 3 } as const;
-const NEIGHBOUR_NAMES = ["North", "South", "East", "West"];
+export const Neighbour = { SOUTH: 0, NORTH: 1, EAST: 2, WEST: 3 } as const;
+const NEIGHBOUR_NAMES = ["South", "North", "East", "West"];
 const NUM_EDGES = 4;
 
 /** Receives an illustration of each step while tiles are generated. Generation waits for it to return. */

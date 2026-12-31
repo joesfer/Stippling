@@ -7,6 +7,11 @@ FIXES = [
     ('AIS.cs', 'if (r2 > P.radius) continue;', 'if (r2 > P.radius * P.radius) continue;'),
     ('Tiles.cs', 'tiles[upperRow[j]].edgeColors[(int)WangTile.neighbour_e.EAST]', 'tiles[previous].edgeColors[(int)WangTile.neighbour_e.EAST]'),
     ('Stipple.cs', 'tile = subd[i, j];', 'tile = subd[j, i];'),
+    ('Tiles.cs', 'NORTH = 0,', 'NORTH = 1,'),
+    ('Tiles.cs', 'SOUTH = 1,', 'SOUTH = 0,'),
+    ('Graph.cs', 'case WangTile.neighbour_e.NORTH', 'case WangTile.neighbour_e.@'),
+    ('Graph.cs', 'case WangTile.neighbour_e.SOUTH', 'case WangTile.neighbour_e.NORTH'),
+    ('Graph.cs', 'case WangTile.neighbour_e.@', 'case WangTile.neighbour_e.SOUTH'),
 ]
 
 def load(f): return show(f'source/{f}').decode('utf-8-sig').replace('\r\n','\n')

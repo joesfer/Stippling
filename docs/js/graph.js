@@ -52,11 +52,11 @@ export class Graph {
         let ends;
         let isOutside;
         switch (neighbour) {
-            case Neighbour.NORTH:
+            case Neighbour.SOUTH:
                 ends = [new Vertex(0, 1), new Vertex(1, 1)];
                 isOutside = (v) => v.y > 1.0 + epsilon;
                 break;
-            case Neighbour.SOUTH:
+            case Neighbour.NORTH:
                 ends = [new Vertex(0, 0), new Vertex(1, 0)];
                 isOutside = (v) => v.y < -epsilon;
                 break;

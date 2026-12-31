@@ -11,8 +11,8 @@ import { Graph } from "./graph.js";
 import { PoissonDistribution } from "./poisson.js";
 import { Random } from "./random.js";
 import { Voronoi } from "./voronoi.js";
-export const Neighbour = { NORTH: 0, SOUTH: 1, EAST: 2, WEST: 3 };
-const NEIGHBOUR_NAMES = ["North", "South", "East", "West"];
+export const Neighbour = { SOUTH: 0, NORTH: 1, EAST: 2, WEST: 3 };
+const NEIGHBOUR_NAMES = ["South", "North", "East", "West"];
 const NUM_EDGES = 4;
 /**
  * Wang Tiles, built from a source distribution and 4 more edge distributions merged in
