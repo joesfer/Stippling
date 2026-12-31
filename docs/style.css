@@ -1,15 +1,15 @@
 :root {
-	color-scheme: light dark;
-	--line: light-dark(#c9c9c4, #4a4a48);
-	--muted: light-dark(#5f5f5b, #a5a5a0);
-	--accent: light-dark(#1d1d1b, #ecece8);
-	--on-accent: light-dark(#ffffff, #1d1d1b);
+	color-scheme: light;
+	--line: #c9c9c4;
+	--muted: #5f5f5b;
+	--accent: #1d1d1b;
+	--on-accent: #ffffff;
 	font: 15px/1.4 system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; padding: 12px; }
+body { margin: 0; padding: 12px; background: white; }
 
 nav { display: flex; gap: 20px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
 nav button { border: 0; border-radius: 0; background: none; padding: 6px 0; color: var(--muted); }
