@@ -6,64 +6,43 @@
 	Ported from source/Matrix.cs, in commit 92bb4cd
 */
 
-export class Matrix3 {
-	m: number[][];
+/** Determinant of the 3x3 matrix with rows a, b, c: their scalar triple product, a . (b x c) */
+function tripleProduct(
+	ax: number, ay: number, az: number,
+	bx: number, by: number, bz: number,
+	cx: number, cy: number, cz: number,
+): number {
+	return ax * (by * cz - bz * cy) + ay * (bz * cx - bx * cz) + az * (bx * cy - by * cx);
+}
 
-	constructor(
-		m00: number, m01: number, m02: number,
-		m10: number, m11: number, m12: number,
-		m20: number, m21: number, m22: number,
-	) {
-		this.m = [
-			[m00, m01, m02],
-			[m10, m11, m12],
-			[m20, m21, m22],
-		];
+export class Matrix3 {
+	private rows: [number, number, number, number, number, number, number, number, number];
+
+	/** The elements, row by row */
+	constructor(...rows: Matrix3["rows"]) {
+		this.rows = rows;
 	}
 
 	determinant(): number {
-		const m = this.m;
-		const det2_12_01 = m[1][0] * m[2][1] - m[1][1] * m[2][0];
-		const det2_12_02 = m[1][0] * m[2][2] - m[1][2] * m[2][0];
-		const det2_12_12 = m[1][1] * m[2][2] - m[1][2] * m[2][1];
-
-		return m[0][0] * det2_12_12 - m[0][1] * det2_12_02 + m[0][2] * det2_12_01;
+		return tripleProduct(...this.rows);
 	}
 }
 
-export class Matrix4 {
-	m: number[][];
+type Row4 = [number, number, number, number];
 
-	constructor(
-		m00: number, m01: number, m02: number, m03: number,
-		m10: number, m11: number, m12: number, m13: number,
-		m20: number, m21: number, m22: number, m23: number,
-		m30: number, m31: number, m32: number, m33: number,
-	) {
-		this.m = [
-			[m00, m01, m02, m03],
-			[m10, m11, m12, m13],
-			[m20, m21, m22, m23],
-			[m30, m31, m32, m33],
-		];
+export class Matrix4 {
+	private rows: [Row4, Row4, Row4, Row4];
+
+	/** The elements, row by row */
+	constructor(...m: [...Row4, ...Row4, ...Row4, ...Row4]) {
+		const row = (i: number) => m.slice(i * 4, i * 4 + 4) as Row4;
+		this.rows = [row(0), row(1), row(2), row(3)];
 	}
 
+	/** Expand along the last column: each of its elements times the determinant of the other rows and columns */
 	determinant(): number {
-		const m = this.m;
-		// 2x2 sub-determinants
-		const det2_01_01 = m[0][0] * m[1][1] - m[0][1] * m[1][0];
-		const det2_01_02 = m[0][0] * m[1][2] - m[0][2] * m[1][0];
-		const det2_01_03 = m[0][0] * m[1][3] - m[0][3] * m[1][0];
-		const det2_01_12 = m[0][1] * m[1][2] - m[0][2] * m[1][1];
-		const det2_01_13 = m[0][1] * m[1][3] - m[0][3] * m[1][1];
-		const det2_01_23 = m[0][2] * m[1][3] - m[0][3] * m[1][2];
-
-		// 3x3 sub-determinants
-		const det3_201_012 = m[2][0] * det2_01_12 - m[2][1] * det2_01_02 + m[2][2] * det2_01_01;
-		const det3_201_013 = m[2][0] * det2_01_13 - m[2][1] * det2_01_03 + m[2][3] * det2_01_01;
-		const det3_201_023 = m[2][0] * det2_01_23 - m[2][2] * det2_01_03 + m[2][3] * det2_01_02;
-		const det3_201_123 = m[2][1] * det2_01_23 - m[2][2] * det2_01_13 + m[2][3] * det2_01_12;
-
-		return -det3_201_123 * m[3][0] + det3_201_023 * m[3][1] - det3_201_013 * m[3][2] + det3_201_012 * m[3][3];
+		const [a, b, c, d] = this.rows;
+		const without = (p: Row4, q: Row4, r: Row4) => tripleProduct(p[0], p[1], p[2], q[0], q[1], q[2], r[0], r[1], r[2]);
+		return d[3] * without(a, b, c) - c[3] * without(a, b, d) + b[3] * without(a, c, d) - a[3] * without(b, c, d);
 	}
 }

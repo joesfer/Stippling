@@ -16,18 +16,9 @@ const POINT_ON_SEGMENT_PARAMETRIC_EPSILON = 1e-5;
  * Implements Lawson algorithm:
  * http://www.henrikzimmer.com/VoronoiDelaunay.pdf
  *
- * Unlike the Watson algorithm the Lawson algorithm is not based finding circumcircles and deleting
- * triangles to obtain an insertion polygon. Lawson's incremental insertion algorithm utilizes edge
- * flippings to achieve the same result and thus avoids a possibly faulty, degenerate mesh which can
- * occur using Watsons method.
- * In the same way as before, if we are not given a start triangulation we use a super triangle
- * enclosing all vertices in V . In every insertion step a vertex p belonging to V is inserted.
- * A simple retriangulation is made where the edges are inserted between p and the corner vertices of
- * the triangle containing p (fig.11). For all new triangles formed the circumcircles are checked, if they contain
- * any neighbouring vertex the edge between them is flipped. This process is executed recursively
- * until there are no more faulty triangles and no more flips are required (fig.12). The algorithm then
- * moves on, inserting another vertex from V until they have all been triangulated into a mesh, then,
- * like before the super triangle and its edge are removed.
+ * Start with a super triangle that encloses all the vertices, and insert them one by one. Each new
+ * vertex splits the triangle it falls in. Then flip the edges of the triangles around it for as long as
+ * any of them has another vertex inside its circumcircle. At the end, remove the super triangle.
  *
  * @param removeSurroundingTriangle If false, the super triangle is kept, and its 3 vertices are the
  * last ones on the result, so that the first N match the input.
