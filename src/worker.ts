@@ -34,7 +34,7 @@ function generateStippling({ method, source, toneScaleBias, tileSet }: Extract<R
 		// Stipple using Wang Tiles
 		const { numColors, tiles } = fromCompactJson(tileSet);
 		// this is merely a heuristic trying to produce sensible values for the tonalRange variable from a [0,1] source range
-		const tonalRange = Math.pow(10, Math.trunc(toneScaleBias * 6)) + 10000;
+		const tonalRange = Math.pow(10, toneScaleBias * 6) + 10000;
 		new WTStipple(sourceBmp, new WangTileSet(numColors, tiles), tonalRange, result);
 	} else {
 		// Stipple using Adaptive Incremental algorithm
