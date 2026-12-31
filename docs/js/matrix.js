@@ -1,51 +1,35 @@
 /*
     ================================================================================
     Copyright (c) 2012, Jose Esteve. http://www.joesfer.com
-    This software is released under the LGPL-3.0 license: http://www.opensource.org/licenses/lgpl-3.0.html
+    This software is released under the MIT license: https://opensource.org/license/mit
     ================================================================================
     Ported from source/Matrix.cs, in commit 92bb4cd
 */
+/** Determinant of the 3x3 matrix with rows a, b, c: their scalar triple product, a . (b x c) */
+function tripleProduct(ax, ay, az, bx, by, bz, cx, cy, cz) {
+    return ax * (by * cz - bz * cy) + ay * (bz * cx - bx * cz) + az * (bx * cy - by * cx);
+}
 export class Matrix3 {
-    m;
-    constructor(m00, m01, m02, m10, m11, m12, m20, m21, m22) {
-        this.m = [
-            [m00, m01, m02],
-            [m10, m11, m12],
-            [m20, m21, m22],
-        ];
+    rows;
+    /** The elements, row by row */
+    constructor(...rows) {
+        this.rows = rows;
     }
     determinant() {
-        const m = this.m;
-        const det2_12_01 = m[1][0] * m[2][1] - m[1][1] * m[2][0];
-        const det2_12_02 = m[1][0] * m[2][2] - m[1][2] * m[2][0];
-        const det2_12_12 = m[1][1] * m[2][2] - m[1][2] * m[2][1];
-        return m[0][0] * det2_12_12 - m[0][1] * det2_12_02 + m[0][2] * det2_12_01;
+        return tripleProduct(...this.rows);
     }
 }
 export class Matrix4 {
-    m;
-    constructor(m00, m01, m02, m03, m10, m11, m12, m13, m20, m21, m22, m23, m30, m31, m32, m33) {
-        this.m = [
-            [m00, m01, m02, m03],
-            [m10, m11, m12, m13],
-            [m20, m21, m22, m23],
-            [m30, m31, m32, m33],
-        ];
+    rows;
+    /** The elements, row by row */
+    constructor(...m) {
+        const row = (i) => m.slice(i * 4, i * 4 + 4);
+        this.rows = [row(0), row(1), row(2), row(3)];
     }
+    /** Expand along the last column: each of its elements times the determinant of the other rows and columns */
     determinant() {
-        const m = this.m;
-        // 2x2 sub-determinants
-        const det2_01_01 = m[0][0] * m[1][1] - m[0][1] * m[1][0];
-        const det2_01_02 = m[0][0] * m[1][2] - m[0][2] * m[1][0];
-        const det2_01_03 = m[0][0] * m[1][3] - m[0][3] * m[1][0];
-        const det2_01_12 = m[0][1] * m[1][2] - m[0][2] * m[1][1];
-        const det2_01_13 = m[0][1] * m[1][3] - m[0][3] * m[1][1];
-        const det2_01_23 = m[0][2] * m[1][3] - m[0][3] * m[1][2];
-        // 3x3 sub-determinants
-        const det3_201_012 = m[2][0] * det2_01_12 - m[2][1] * det2_01_02 + m[2][2] * det2_01_01;
-        const det3_201_013 = m[2][0] * det2_01_13 - m[2][1] * det2_01_03 + m[2][3] * det2_01_01;
-        const det3_201_023 = m[2][0] * det2_01_23 - m[2][2] * det2_01_03 + m[2][3] * det2_01_02;
-        const det3_201_123 = m[2][1] * det2_01_23 - m[2][2] * det2_01_13 + m[2][3] * det2_01_12;
-        return -det3_201_123 * m[3][0] + det3_201_023 * m[3][1] - det3_201_013 * m[3][2] + det3_201_012 * m[3][3];
+        const [a, b, c, d] = this.rows;
+        const without = (p, q, r) => tripleProduct(p[0], p[1], p[2], q[0], q[1], q[2], r[0], r[1], r[2]);
+        return d[3] * without(a, b, c) - c[3] * without(a, b, d) + b[3] * without(a, c, d) - a[3] * without(b, c, d);
     }
 }

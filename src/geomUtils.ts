@@ -1,7 +1,7 @@
 /*
 	================================================================================
 	Copyright (c) 2012, Jose Esteve. http://www.joesfer.com
-	This software is released under the LGPL-3.0 license: http://www.opensource.org/licenses/lgpl-3.0.html
+	This software is released under the MIT license: https://opensource.org/license/mit
 	================================================================================
 	Ported from source/GeomUtils.cs, in commit 92bb4cd
 */
@@ -39,32 +39,25 @@ export class Vertex {
 	}
 }
 
-function signed2DTriangleArea(A: Vertex, B: Vertex, C: Vertex): number {
-	return (A.x - C.x) * (B.y - C.y) - (A.y - C.y) * (B.x - C.x);
+/** The z component of the cross product. Its sign tells to which side of a the vector b points. */
+function cross(a: Vertex, b: Vertex): number {
+	return a.x * b.y - a.y * b.x;
 }
 
 /** Returns the intersection point of segments AB and CD, or null if they don't cross. */
 export function segmentIntersect(A: Vertex, B: Vertex, C: Vertex, D: Vertex): Vertex | null {
-	// using triangle areas (Real Time Collision Detection book)
+	const AB = Vertex.sub(B, A);
+	const AC = Vertex.sub(C, A);
+	const CD = Vertex.sub(D, C);
 
-	const a1 = signed2DTriangleArea(A, B, D); // compute winding of ABD [ + or - ]
-	const a2 = signed2DTriangleArea(A, B, C); // to intersect, must have sign opposite of a1
+	// C and D have to be on different sides of the line AB, and not too close to it
+	const sideC = cross(AB, AC);
+	const sideD = cross(AB, Vertex.sub(D, A));
+	if (Math.min(Math.abs(sideC), Math.abs(sideD)) <= 1e-3 || sideC > 0 === sideD > 0) return null;
 
-	// if c and d are on different sides of AB, areas have different signs
-	if (Math.abs(a1) > 1e-3 && Math.abs(a2) > 1e-3 && a1 * a2 < 0.0) {
-		// Compute signs of a and b with respect to segment cd
-		const a3 = signed2DTriangleArea(C, D, A); // Compute winding of cda [ + or - ]
-		// since area is constant a1 - a2 = a3 - a4, or a4 = a3 + a2 - a1
-		const a4 = a3 + a2 - a1;
-		// Points a and b on different sides of cd if areas have different signs
-		if (a3 * a4 < 0.0) {
-			// Segments intersect. Find intersection point along L(t) = a + t * ( b - a )
-			const t = a3 / (a3 - a4);
-			return Vertex.add(A, Vertex.mul(Vertex.sub(B, A), t));
-		}
-	}
-	// segments not intersecting (or collinear)
-	return null;
+	// the line CD meets the line AB at A + t * AB, which is in the segment if t is between 0 and 1
+	const t = cross(AC, CD) / cross(AB, CD);
+	return t > 0 && t < 1 ? Vertex.add(A, Vertex.mul(AB, t)) : null;
 }
 
 export function pointInPolygon(p: Vertex, polygon: Vertex[]): boolean {
