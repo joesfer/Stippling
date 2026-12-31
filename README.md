@@ -57,6 +57,6 @@ These URL parameters choose what the page opens with:
 
 ## License
 
-[LGPL-3.0](LICENSE.txt). Copyright (c) 2012, Jose Esteve.
+[MIT](LICENSE.txt). Copyright (c) 2012, Jose Esteve.
 
 The example picture, `docs/portrait.jpg`, is cropped and adjusted from a [self-portrait](https://www.nga.gov/artworks/157137-self-portrait) by Louis-Léopold Boilly (1832), from the National Gallery of Art, Washington. It is in the public domain (CC0).
