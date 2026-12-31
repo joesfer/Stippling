@@ -35,3 +35,10 @@ stippling method.
 		C# project with the source code for the test application, including 
 		implementations of the Adaptive Incremental Sampling, Recursive Wang Tiles, 
 		Voronoi Diagram and Delaunay Triangulation.
+
+	/docs
+		Browser version of the application, ready to be served by any web 
+		server.
+
+	/web
+		TypeScript source code of the browser version. See web/README.md

@@ -1,0 +1,51 @@
+:root {
+	color-scheme: light dark;
+	--line: light-dark(#c9c9c4, #4a4a48);
+	--muted: light-dark(#5f5f5b, #a5a5a0);
+	--accent: light-dark(#1d1d1b, #ecece8);
+	--on-accent: light-dark(#ffffff, #1d1d1b);
+	font: 15px/1.4 system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; padding: 12px; }
+
+nav { display: flex; gap: 20px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+nav button { border: 0; border-radius: 0; background: none; padding: 6px 0; color: var(--muted); }
+nav button[aria-selected="true"] { color: inherit; box-shadow: 0 2px 0 var(--accent); }
+
+form { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+fieldset { display: flex; gap: 12px; border: 0; margin: 0; padding: 0; }
+legend { position: absolute; clip-path: inset(50%); }
+label { display: inline-flex; align-items: center; gap: 6px; }
+input[type="number"] { width: 5.5em; }
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+
+button, select, input[type="number"] {
+	font: inherit;
+	color: inherit;
+	background: transparent;
+	border: 1px solid var(--line);
+	border-radius: 4px;
+	padding: 5px 10px;
+}
+select { background: Canvas; }
+button { cursor: pointer; }
+button:disabled { opacity: 0.45; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+p[role="status"] { margin: 8px 0; min-height: 1.4em; color: var(--muted); font-variant-numeric: tabular-nums; }
+progress { width: 100%; margin-top: 12px; }
+
+.images { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 12px; align-items: start; }
+canvas { display: block; max-width: 100%; height: auto; background: white; }
+#resultFrame { overflow: auto; max-height: 90vh; }
+#result { cursor: zoom-in; }
+#result.actualSize { max-width: none; cursor: zoom-out; }
+#debugImage { width: min(100%, 800px); }
+
+@media (max-width: 640px) {
+	.images { grid-template-columns: minmax(0, 1fr); }
+	#source { display: none; }
+}
