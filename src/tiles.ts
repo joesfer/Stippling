@@ -9,7 +9,7 @@
 import { delaunay2DTriangulate } from "./delaunay.ts";
 import { Vertex, pointInPolygon } from "./geomUtils.ts";
 import { Graph } from "./graph.ts";
-import { PoissonDistribution, type PoissonSample } from "./poisson.ts";
+import { PoissonDistribution, PoissonSample } from "./poisson.ts";
 import { Random } from "./random.ts";
 import { Voronoi } from "./voronoi.ts";
 
@@ -61,7 +61,6 @@ export class WangTile {
 			distribution = await mergeTiles(distribution, neighbors[i].distribution, i as Neighbour, onDebugStep);
 		}
 
-		// The same sample may be on several tiles, and makeProgressive changes its ranking
 		makeProgressive(distribution, random);
 		return new WangTile(edgeColors, distribution);
 	}
@@ -121,7 +120,8 @@ async function mergeTiles(
 ): Promise<PoissonSample[]> {
 	const candidates: MergeCandidate[] = [];
 	for (const s of source) candidates.push({ sample: s, sourceDist: 0 });
-	for (const s of toMerge) candidates.push({ sample: s, sourceDist: 1 });
+	// copied, because makeProgressive changes their ranking and they are merged into other tiles as well
+	for (const s of toMerge) candidates.push({ sample: new PoissonSample(s.x, s.y, s.radius, s.ranking), sourceDist: 1 });
 
 	// apply a temporary scaling to the Poisson points (in 0-1 range)
 	// before Delaunay triangulation (we'll undo this later) to avoid

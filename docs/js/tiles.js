@@ -8,7 +8,7 @@
 import { delaunay2DTriangulate } from "./delaunay.js";
 import { Vertex, pointInPolygon } from "./geomUtils.js";
 import { Graph } from "./graph.js";
-import { PoissonDistribution } from "./poisson.js";
+import { PoissonDistribution, PoissonSample } from "./poisson.js";
 import { Random } from "./random.js";
 import { Voronoi } from "./voronoi.js";
 export const Neighbour = { SOUTH: 0, NORTH: 1, EAST: 2, WEST: 3 };
@@ -34,7 +34,6 @@ export class WangTile {
             edgeColors[i] = neighbors[i].color;
             distribution = await mergeTiles(distribution, neighbors[i].distribution, i, onDebugStep);
         }
-        // The same sample may be on several tiles, and makeProgressive changes its ranking
         makeProgressive(distribution, random);
         return new WangTile(edgeColors, distribution);
     }
@@ -89,8 +88,9 @@ async function mergeTiles(source, toMerge, side, onDebugStep) {
     const candidates = [];
     for (const s of source)
         candidates.push({ sample: s, sourceDist: 0 });
+    // copied, because makeProgressive changes their ranking and they are merged into other tiles as well
     for (const s of toMerge)
-        candidates.push({ sample: s, sourceDist: 1 });
+        candidates.push({ sample: new PoissonSample(s.x, s.y, s.radius, s.ranking), sourceDist: 1 });
     // apply a temporary scaling to the Poisson points (in 0-1 range)
     // before Delaunay triangulation (we'll undo this later) to avoid
     // requiring very small epsilons for point snapping etc which

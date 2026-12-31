@@ -13,6 +13,7 @@ FIXES = [
     ('Graph.cs', 'case WangTile.neighbour_e.SOUTH', 'case WangTile.neighbour_e.NORTH'),
     ('Graph.cs', 'case WangTile.neighbour_e.@', 'case WangTile.neighbour_e.SOUTH'),
     ('Tiles.cs', 'alpha * (float)Math.Sqrt(i)', 'alpha / (float)Math.Sqrt(i)'),
+    ('Tiles.cs', 'foreach (PoissonSample s in toMerge) candidates.Add(new MergeCandidate(s, 1));', 'foreach (PoissonSample s in toMerge) candidates.Add(new MergeCandidate(new PoissonSample(s.x, s.y, s.radius, s.ranking), 1));'),
 ]
 
 def load(f): return show(f'source/{f}').decode('utf-8-sig').replace('\r\n','\n')
