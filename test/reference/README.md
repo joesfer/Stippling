@@ -8,6 +8,7 @@ The files in `../fixtures` were recorded by running the C# sources in commit 92b
 - `float` becomes `double`, which is what JavaScript uses. Rounding decides where dots go in the incremental method, because each dot depends on the previous ones.
 - `List.Sort()`, which leaves samples of equal ranking in an unspecified order, becomes a stable sort like JavaScript's.
 - The disk buffer of the incremental method is filled by a plain loop, as GDI+ doesn't document which pixels an ellipse covers.
+- The bugs listed in `FIXES`, which the port fixes, are fixed in the same way.
 
 To record the files again, with [Mono](https://www.mono-project.com/):
 
