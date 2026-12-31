@@ -3,7 +3,7 @@
     Copyright (c) 2012, Jose Esteve. http://www.joesfer.com
     This software is released under the LGPL-3.0 license: http://www.opensource.org/licenses/lgpl-3.0.html
     ================================================================================
-    Ported from source/GeomUtils.cs
+    Ported from source/GeomUtils.cs, in commit 92bb4cd
 */
 export class Vertex {
     x;

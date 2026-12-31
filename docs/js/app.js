@@ -270,7 +270,7 @@ updateMethod();
 try {
     goButton.disabled = true;
     const [image, tileSet] = await Promise.all([
-        fetchFile("madonna.jpg").then((file) => file.blob()).then(createImageBitmap),
+        fetchFile("portrait.jpg").then((file) => file.blob()).then(createImageBitmap),
         fetchFile("wangTileSet_1024spt_3cols.json").then((file) => file.text()),
     ]);
     tileSets.set("default", tileSet);

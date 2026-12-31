@@ -3,7 +3,7 @@
     Copyright (c) 2012, Jose Esteve. http://www.joesfer.com
     This software is released under the LGPL-3.0 license: http://www.opensource.org/licenses/lgpl-3.0.html
     ================================================================================
-    Ported from source/Delaunay.cs
+    Ported from source/Delaunay.cs, in commit 92bb4cd
 */
 import { Vertex, segmentIntersect } from "./geomUtils.js";
 import { Matrix3, Matrix4 } from "./matrix.js";
