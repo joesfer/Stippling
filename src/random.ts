@@ -6,6 +6,8 @@
  * produces the same sequence here as in the C# application. That matters in
  * two places: stipple.ts picks its root tile with a fixed seed, and the tests
  * compare against output recorded from the C# code.
+ *
+ * .NET is released under the MIT license, Copyright (c) .NET Foundation and Contributors.
  */
 export class Random {
 	private seedArray = new Int32Array(56);
