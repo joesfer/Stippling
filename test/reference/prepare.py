@@ -5,6 +5,7 @@ def show(path): return subprocess.run(['git','show',f'{COMMIT}:{path}'],capture_
 # Bugs in the C# code that the port fixes: (file, original, fixed)
 FIXES = [
     ('AIS.cs', 'if (r2 > P.radius) continue;', 'if (r2 > P.radius * P.radius) continue;'),
+    ('Tiles.cs', 'tiles[upperRow[j]].edgeColors[(int)WangTile.neighbour_e.EAST]', 'tiles[previous].edgeColors[(int)WangTile.neighbour_e.EAST]'),
 ]
 
 def load(f): return show(f'source/{f}').decode('utf-8-sig').replace('\r\n','\n')

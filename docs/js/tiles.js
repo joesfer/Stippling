@@ -351,7 +351,7 @@ export class WangTileSet {
                 if (i > 0)
                     restrictions[Neighbour.NORTH] = this.tiles[upperRow[j]].edgeColors[Neighbour.SOUTH];
                 if (j > 0)
-                    restrictions[Neighbour.WEST] = this.tiles[upperRow[j]].edgeColors[Neighbour.EAST];
+                    restrictions[Neighbour.WEST] = this.tiles[result[i][j - 1]].edgeColors[Neighbour.EAST];
                 result[i][j] = this.findTile(restrictions);
             }
             for (let j = 0; j < subdivisions; j++)

@@ -412,7 +412,7 @@ export class WangTileSet {
 				if (j === subdivisions - 1) restrictions[Neighbour.EAST] = rules[tile.edgeColors[Neighbour.EAST]][i];
 
 				if (i > 0) restrictions[Neighbour.NORTH] = this.tiles[upperRow[j]].edgeColors[Neighbour.SOUTH];
-				if (j > 0) restrictions[Neighbour.WEST] = this.tiles[upperRow[j]].edgeColors[Neighbour.EAST];
+				if (j > 0) restrictions[Neighbour.WEST] = this.tiles[result[i][j - 1]].edgeColors[Neighbour.EAST];
 
 				result[i][j] = this.findTile(restrictions);
 			}
